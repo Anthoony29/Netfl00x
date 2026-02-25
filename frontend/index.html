@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netfl00x - Watch Trending Movies</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="config.js"></script>
+    <!-- Firebase App (the core Firebase SDK) is always required and must be listed first -->
+    <script type="module" src="app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- AUTHENTICATION SCREEN -->
+    <div id="login-screen" class="screen active">
+        <div class="login-bg">
+            <div class="login-overlay"></div>
+        </div>
+
+        <div class="login-header">
+            <div class="logo">Netfl00x</div>
+        </div>
+
+        <div class="login-container">
+            <h1>Films, séries TV et bien plus en illimité</h1>
+            <h2>Où que vous soyez. Annulez à tout moment.</h2>
+            <p>Prêt à regarder ? Connectez-vous avec Google pour créer ou accéder à votre compte.</p>
+            <button id="google-signin-btn" class="primary-btn">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google Logo"
+                    class="google-icon">
+                Connexion avec Google SSO
+            </button>
+            <div id="auth-error" class="error-msg"></div>
+        </div>
+    </div>
+
+    <!-- MAIN APP SCREEN -->
+    <div id="main-app" class="screen">
+        <header class="app-header">
+            <div class="logo">Netfl00x</div>
+            <div class="nav-links">
+                <a href="#" class="active" id="nav-home">Accueil</a>
+                <a href="#" id="nav-series">Séries</a>
+                <a href="#" id="nav-movies">Films</a>
+                <a href="#" id="nav-list">Ma Liste</a>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Rechercher sur IMDb...">
+                    <button id="search-btn">🔍</button>
+                </div>
+                <div class="user-profile">
+                    <img id="user-avatar" src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png"
+                        alt="Profile">
+                    <button id="logout-btn" class="logout-btn">Déconnexion</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- SEARCH RESULTS SECTION (Hidden by default) -->
+        <section id="search-section" class="search-results-section" style="display: none;">
+            <h2 id="search-title">Résultats de recherche</h2>
+            <div class="search-grid" id="search-results-container">
+                <!-- Search results injected here via JS -->
+            </div>
+        </section>
+
+        <!-- HERO SECTION (Dynamic) -->
+        <section id="hero-section" class="hero">
+            <div class="hero-content">
+                <h1 id="hero-title">Chargement...</h1>
+                <p id="hero-synopsis" class="synopsis">Veuillez patienter pendant la récupération des films tendance
+                    depuis IMDB.</p>
+                <div class="hero-actions">
+                    <button class="primary-btn"><i class="play-icon">▶</i> Lecture</button>
+                    <button class="secondary-btn"><i class="info-icon">ℹ</i> Plus d'infos</button>
+                </div>
+            </div>
+            <div class="hero-fade-bottom"></div>
+        </section>
+
+        <!-- MOVIE ROWS -->
+        <div class="content-rows" id="main-content">
+            <div class="row">
+                <h2 class="row-title">Tendances actuelles (IMDb)</h2>
+                <div class="row-posters" id="trending-movies-container">
+                    <!-- Movie posters will be injected here via JS -->
+                    <div class="loading-spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WATCHED MOVIES SECTION (Hidden by default) -->
+        <section id="watched-section" class="search-results-section" style="display: none;">
+            <h2>Ma Liste</h2>
+            <div class="search-grid" id="watched-movies-container">
+                <!-- Watched movies injected here via JS -->
+            </div>
+        </section>
+
+        <!-- MOVIE DETAILS MODAL -->
+        <div id="movie-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" id="close-modal">&times;</span>
+                <div id="modal-body">
+                    <div class="loading-spinner"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
